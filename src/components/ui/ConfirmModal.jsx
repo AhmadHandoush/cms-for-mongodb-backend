@@ -21,22 +21,22 @@ const ConfirmModal = ({
             className="max-w-md"
         >
             <div className="flex flex-col items-center text-center space-y-4 py-4">
-                <div className={`p-3 rounded-full ${type === 'danger' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'}`}>
+                <div className={`p-3 rounded-full ${type === 'danger' ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary'}`}>
                     <AlertTriangle className="h-8 w-8" />
                 </div>
                 <div>
-                    <p className="text-gray-600">
+                    <p className="text-muted-foreground">
                         {message}
                     </p>
                 </div>
             </div>
 
-            <div className="flex items-center justify-end space-x-3 mt-6 pt-6 border-t">
+            <div className="flex items-center justify-end space-x-3 mt-6 pt-6 border-t border-border">
                 <button
                     type="button"
                     onClick={onClose}
                     disabled={isLoading}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors disabled:opacity-50"
+                    className="px-4 py-2 cursor-pointer text-sm font-medium text-foreground bg-accent hover:bg-accent/80 rounded-lg transition-colors disabled:opacity-50"
                 >
                     {cancelLabel}
                 </button>
@@ -44,9 +44,9 @@ const ConfirmModal = ({
                     type="button"
                     onClick={onConfirm}
                     disabled={isLoading}
-                    className={`px-6 py-2 text-sm font-medium text-white rounded-lg transition-all shadow-lg hover:shadow-none disabled:opacity-50 ${type === 'danger'
-                            ? 'bg-red-600 hover:bg-red-700 shadow-red-600/20'
-                            : 'bg-primary hover:bg-primary/90 shadow-primary/20'
+                    className={`px-6 py-2 cursor-pointer text-sm font-medium text-white rounded-lg transition-all shadow-lg hover:shadow-none disabled:opacity-50 ${type === 'danger'
+                        ? 'bg-destructive hover:bg-destructive/90 shadow-destructive/20'
+                        : 'bg-primary hover:bg-primary/90 shadow-primary/20'
                         }`}
                 >
                     {isLoading ? (

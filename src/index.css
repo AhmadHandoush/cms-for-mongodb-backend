@@ -1,86 +1,245 @@
 @import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-  --radius: 0.5rem;
+  --border: #232323;
+  --black2: #121212;
+  --success: #1fb364;
+  --primary: #046868;
+  --primary-light: #046868;
+  --pending: #ff5100;
+  --silver: #c0c0c0;
+  --background: #f9fafb;
+  --foreground: #232323;
+  --card: #f9fafb;
+  --card-foreground: #252525;
+  --popover: #ffffff;
+  --popover-foreground: #252525;
+  --secondary: #f49200;
+  --secondary-foreground: #343434;
+  --muted: #f7f7f7;
+  --muted-foreground: #8e8e8e;
+  --accent: #f1f5f9;
+  --accent-foreground: #343434;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --border: #e5e7eb;
+  --input: #e5e5e5;
+  --ring: #dbdade;
+  --radius: 0.625rem;
+  --background-secondary: #f9fafb;
 }
 
 .dark {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;
+  --border: #e5e7eb;
+  --black2: #121212;
+  --primary: #4263bd;
+  --primary-light: #d02626;
+  --success: #1fb364;
+  --pending: #ff5100;
+  --silver: #c0c0c0;
+  --background: #010b19;
+  --foreground: #fafafa;
+  --card: #012345;
+  --card-foreground: #fafafa;
+  --popover: #012345;
+  --popover-foreground: #fafafa;
+  --shaft: #94a3b8;
+  --secondary: #475569;
+  --secondary-foreground: #fafafa;
+  --muted: #444444;
+  --muted-foreground: #b4b4b4;
+  --accent: #475569;
+  --accent-foreground: #fafafa;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --input: #021631;
+  --ring: #dbdade;
+  --background-secondary: #111827;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-success: var(--success);
+  --color-pending: var(--pending);
+  --color-border: var(--border);
+  --color-silver: var(--silver);
+  --color-black2: var(--black2);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-shaft: var(--shaft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background-secondary: var(--background-secondary);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+  }
 }
 
 body {
-  margin: 0;
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+}
+
+.react-tel-input .form-control {
+  width: 100% !important;
+  height: 43px !important;
+}
+
+.react-tel-input .country-list {
+  width: 350px !important;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  /* Set a visible width for the scrollbar */
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d7d7d7;
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+.ck.ck-icon.ck-icon_inherit-color,
+.ck.ck-icon.ck-icon_inherit-color * {
+  color: var(--primary) !important;
+}
+
+.ck.ck-button__label {
+  color: var(--primary) !important;
+}
+
+.ck.ck-button__label {
+  color: var(--primary) !important;
+}
+
+.ck.ck-button__label {
+  color: var(--primary) !important;
+}
+
+.ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred {
+  border-color: var(--primary) !important;
+  /* Add your custom styles here if needed */
+}
+
+.ck.ck-sticky-panel__content {
+  border-color: var(--primary) !important;
+}
+
+/* Date picker calendar icon styling for dark mode */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+  opacity: 1;
+}
+
+/* Date picker calendar dropdown background for dark mode */
+.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Time picker clock icon styling for dark mode */
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.dark input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+  opacity: 1;
+}
+
+/* Time picker dropdown background for dark mode */
+.dark input[type="time"] {
+  color-scheme: dark;
+}
+
+/* Google Maps cursor styling - set default cursor on map */
+.google-map-container .gm-style {
+  cursor: default !important;
+}
+
+.google-map-container .gm-style>div:first-child {
+  cursor: default !important;
+}
+
+/* Map canvas cursor */
+.google-map-container .gm-style>div:first-child>div:first-child {
+  cursor: default !important;
+}
+
+/* Ensure controls still work */
+.google-map-container .gm-control-active,
+.google-map-container .gm-bundled-control,
+.google-map-container .gm-fullscreen-control,
+.google-map-container .gm-zoom-control {
+  cursor: pointer !important;
 }

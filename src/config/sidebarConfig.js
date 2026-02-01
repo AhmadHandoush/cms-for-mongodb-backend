@@ -5,7 +5,8 @@ import {
     Globe,
     FileText,
     MapPin,
-    Settings
+    Settings,
+    BedDouble
 } from 'lucide-react';
 
 export const sidebarConfig = [
@@ -39,11 +40,12 @@ export const sidebarConfig = [
         path: '/countries',
         privilegeId: '697dfafd4b22d03f09f6ff88',
     },
+
     {
-        title: 'Cities',
-        icon: MapPin,
-        path: '/cities',
-        privilegeId: '697dfafd4b22d03f09f6ff89', // Assuming an ID for cities, user mentioned 9 in sample
+        title: 'Rooms',
+        icon: BedDouble,
+        path: '/rooms',
+        privilegeId: '697f79b9be141e51aa44a400',
     },
     {
         title: 'User Logs',

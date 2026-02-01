@@ -4,10 +4,10 @@ export const getAdmins = (params) => api.get('/admins', { params }).then(res => 
 
 export const createAdmin = (formData) => api.post('/admins', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
-}).then(res => res.results);
+}).then(res => res);
 
 export const updateAdmin = (formData) => api.put('/admins/update', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
-}).then(res => res.results);
+}).then(res => res);
 
-export const deleteAdmin = (ids) => api.delete(`/admins/delete/${ids.join(',')}`).then(res => res.results);
+export const deleteAdmin = (ids) => api.delete(`/admins/delete/${ids.join(',')}`).then(res => res);

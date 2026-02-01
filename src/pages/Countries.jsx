@@ -7,6 +7,7 @@ import Modal from '../components/ui/Modal';
 import DynamicForm from '../components/shared/DynamicForm';
 import ConfirmModal from '../components/ui/ConfirmModal';
 import DynamicTable from '../components/shared/DynamicTable';
+import Switch from '../components/ui/Switch';
 
 import { useDebounce } from '../hooks/useDebounce';
 
@@ -87,14 +88,14 @@ const Countries = () => {
         const country = info.row.original;
         return (
           <div className="flex items-center space-x-4">
-            <div className="h-12 w-20 rounded-lg bg-gray-100 flex items-center justify-center overflow-hidden border shadow-sm">
+            <div className="h-12 w-20 rounded-lg bg-muted flex items-center justify-center overflow-hidden border border-border shadow-sm">
               {country.image ? (
                 <img src={`${import.meta.env.VITE_API_IMAGE_URL}/${country.image}`} alt="" className="h-full w-full object-cover" />
               ) : (
-                <Globe className="h-6 w-6 text-gray-300" />
+                <Globe className="h-6 w-6 text-muted-foreground" />
               )}
             </div>
-            <span className="font-bold text-gray-900">{country.name}</span>
+            <span className="font-bold text-foreground">{country.name}</span>
           </div>
         );
       },
@@ -103,17 +104,22 @@ const Countries = () => {
       header: 'Description',
       accessorKey: 'description',
       cell: (info) => (
-        <p className="max-w-md truncate text-gray-500">{info.getValue()}</p>
+        <p className="max-w-md truncate text-muted-foreground">{info.getValue()}</p>
       ),
     },
     {
-      header: 'Status',
+      header: 'Active',
       accessorKey: 'isActive',
       enableSorting: false,
       cell: (info) => (
-        <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${info.getValue() ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-          {info.getValue() ? 'Active' : 'Inactive'}
-        </span>
+        <div className="flex items-center">
+          <Switch
+            checked={info.getValue()}
+            onCheckedChange={(checked) => {
+              updateMutation.mutate({ _id: info.row.original._id, isActive: checked });
+            }}
+          />
+        </div>
       ),
     },
     {
@@ -128,7 +134,7 @@ const Countries = () => {
                 setEditingCountry(info.row.original);
                 setIsModalOpen(true);
               }}
-              className="p-1.5 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-1.5 text-muted-foreground hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors"
             >
               <Edit2 className="h-4 w-4" />
             </button>
@@ -174,8 +180,8 @@ const Countries = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Countries</h1>
-          <p className="text-sm text-gray-500">Manage global regions and their details</p>
+          <h1 className="text-2xl font-bold text-foreground">Countries</h1>
+          <p className="text-sm text-muted-foreground">Manage global regions and their details</p>
         </div>
         {hasPermission('countries', 'access_write') && (
           <button
@@ -183,7 +189,7 @@ const Countries = () => {
               setEditingCountry(null);
               setIsModalOpen(true);
             }}
-            className="flex items-center space-x-2 bg-primary text-white px-4 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+            className="flex items-center space-x-2 bg-primary text-white px-4 py-2 rounded-lg  hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
           >
             <Plus className="h-5 w-5" />
             <span>Add Country</span>

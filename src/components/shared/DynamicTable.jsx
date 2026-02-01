@@ -32,7 +32,7 @@ const Checkbox = ({ checked, indeterminate, onChange, className, ...rest }) => {
             type="checkbox"
             ref={ref}
             className={cn(
-                "h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer transition-all",
+                "h-4 w-4 rounded border-border text-primary focus:ring-primary cursor-pointer transition-all bg-card",
                 className
             )}
             checked={checked}
@@ -145,7 +145,7 @@ const DynamicTable = ({
                         value={(onSearchChange ? searchTerm : globalFilter) ?? ''}
                         onChange={e => onSearchChange ? onSearchChange(e.target.value) : setGlobalFilter(e.target.value)}
                         placeholder={searchPlaceholder}
-                        className="w-full pl-10 pr-4 py-2 border rounded-lg text-sm outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all"
+                        className="w-full pl-10 pr-4 py-2 border rounded-lg text-sm outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all bg-card text-foreground placeholder:text-muted-foreground"
                     />
                 </div>
 
@@ -169,16 +169,16 @@ const DynamicTable = ({
                 )}
             </div>
 
-            <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-border bg-card overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                        <thead className="bg-gray-50 border-b border-gray-200">
+                        <thead className="bg-muted/50 border-b border-border">
                             {table.getHeaderGroups().map(headerGroup => (
                                 <tr key={headerGroup.id}>
                                     {headerGroup.headers.map(header => (
                                         <th
                                             key={header.id}
-                                            className="px-6 py-4 font-semibold text-gray-700 uppercase tracking-wider"
+                                            className="px-6 py-4 font-semibold text-muted-foreground uppercase tracking-wider"
                                             style={{ width: header.column.columnDef.size }}
                                         >
                                             {header.isPlaceholder ? null : (
@@ -196,7 +196,7 @@ const DynamicTable = ({
                                                         <div className="flex flex-col">
                                                             <ArrowUpDown className={cn(
                                                                 "h-3 w-3 transition-colors",
-                                                                header.column.getIsSorted() ? "text-primary" : "text-gray-400 group-hover:text-gray-600"
+                                                                header.column.getIsSorted() ? "text-primary" : "text-muted-foreground group-hover:text-foreground"
                                                             )} />
                                                         </div>
                                                     )}
@@ -222,12 +222,12 @@ const DynamicTable = ({
                                     <tr
                                         key={row.id}
                                         className={cn(
-                                            "border-b transition-colors hover:bg-gray-50/50",
+                                            "border-b transition-colors hover:bg-muted/50",
                                             row.getIsSelected() && "bg-primary/5 hover:bg-primary/10"
                                         )}
                                     >
                                         {row.getVisibleCells().map(cell => (
-                                            <td key={cell.id} className="px-6 py-4 text-gray-600">
+                                            <td key={cell.id} className="px-6 py-4 text-foreground">
                                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                             </td>
                                         ))}
@@ -235,7 +235,7 @@ const DynamicTable = ({
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={tableColumns.length} className="px-6 py-10 text-center text-gray-500">
+                                    <td colSpan={tableColumns.length} className="px-6 py-10 text-center text-muted-foreground">
                                         No results found.
                                     </td>
                                 </tr>
@@ -245,31 +245,32 @@ const DynamicTable = ({
                 </div >
 
                 {/* Pagination */}
-                < div className="bg-white px-6 py-4 flex items-center justify-between border-t border-gray-200" >
+                {/* Pagination */}
+                <div className="bg-card px-6 py-4 flex items-center justify-between border-t border-border">
                     <div className="flex-1 flex justify-between sm:hidden">
                         <button
                             onClick={() => table.previousPage()}
                             disabled={!table.getCanPreviousPage()}
-                            className="px-4 py-2 border rounded-md text-sm font-medium disabled:opacity-50 hover:bg-gray-50 transition-colors"
+                            className="px-4 py-2 border border-border rounded-md text-sm font-medium disabled:opacity-50 hover:bg-accent hover:text-accent-foreground transition-colors text-foreground"
                         >
                             Previous
                         </button>
                         <button
                             onClick={() => table.nextPage()}
                             disabled={!table.getCanNextPage()}
-                            className="px-4 py-2 border rounded-md text-sm font-medium disabled:opacity-50 hover:bg-gray-50 transition-colors"
+                            className="px-4 py-2 border border-border rounded-md text-sm font-medium disabled:opacity-50 hover:bg-accent hover:text-accent-foreground transition-colors text-foreground"
                         >
                             Next
                         </button>
                     </div>
                     <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
                         <div className="flex gap-x-6 items-center">
-                            <span className="text-sm text-gray-700">
+                            <span className="text-sm text-foreground">
                                 Page <span className="font-medium">{table.getState().pagination.pageIndex + 1}</span> of{' '}
                                 <span className="font-medium">{table.getPageCount()}</span>
                             </span>
                             <div className="flex items-center space-x-2">
-                                <span className="text-sm text-gray-600 font-medium">Show</span>
+                                <span className="text-sm text-muted-foreground font-medium">Show</span>
                                 <select
                                     value={manualPagination ? pageSize : table.getState().pagination.pageSize}
                                     onChange={e => {
@@ -279,7 +280,7 @@ const DynamicTable = ({
                                             table.setPageSize(Number(e.target.value))
                                         }
                                     }}
-                                    className="border rounded-lg text-sm px-2 py-1 outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all bg-white cursor-pointer"
+                                    className="border border-border rounded-lg text-sm px-2 py-1 outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all bg-card text-foreground cursor-pointer"
                                 >
                                     {[10, 20, 30, 40, 50].map(pageSize => (
                                         <option key={pageSize} value={pageSize}>
@@ -291,28 +292,28 @@ const DynamicTable = ({
                         </div>
                         <div className="flex items-center space-x-2">
                             <button
-                                className="p-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors cursor-pointer"
+                                className="p-2 border border-border rounded-lg hover:bg-accent hover:text-accent-foreground disabled:opacity-50 transition-colors cursor-pointer text-foreground"
                                 onClick={() => table.setPageIndex(0)}
                                 disabled={!table.getCanPreviousPage()}
                             >
                                 <ChevronsLeft className="h-4 w-4" />
                             </button>
                             <button
-                                className="p-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors cursor-pointer"
+                                className="p-2 border border-border rounded-lg hover:bg-accent hover:text-accent-foreground disabled:opacity-50 transition-colors cursor-pointer text-foreground"
                                 onClick={() => table.previousPage()}
                                 disabled={!table.getCanPreviousPage()}
                             >
                                 <ChevronLeft className="h-4 w-4" />
                             </button>
                             <button
-                                className="p-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors cursor-pointer"
+                                className="p-2 border border-border rounded-lg hover:bg-accent hover:text-accent-foreground disabled:opacity-50 transition-colors cursor-pointer text-foreground"
                                 onClick={() => table.nextPage()}
                                 disabled={!table.getCanNextPage()}
                             >
                                 <ChevronRight className="h-4 w-4" />
                             </button>
                             <button
-                                className="p-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors cursor-pointer"
+                                className="p-2 border border-border rounded-lg hover:bg-accent hover:text-accent-foreground disabled:opacity-50 transition-colors cursor-pointer text-foreground"
                                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                                 disabled={!table.getCanNextPage()}
                             >
@@ -320,10 +321,11 @@ const DynamicTable = ({
                             </button>
                         </div>
                     </div>
-                </div >
-            </div >
-        </div >
+                </div>
+            </div>
+        </div>
     );
 };
 
 export default DynamicTable;
+

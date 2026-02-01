@@ -8,6 +8,7 @@ import DynamicTable from '../components/shared/DynamicTable';
 import Modal from '../components/ui/Modal';
 import DynamicForm from '../components/shared/DynamicForm';
 import ConfirmModal from '../components/ui/ConfirmModal';
+import Switch from '../components/ui/Switch';
 import { useDebounce } from '../hooks/useDebounce';
 
 const validateAdmin = (values, isEditing) => {
@@ -105,8 +106,8 @@ const Admins = () => {
           <div className="flex items-center space-x-3">
 
             <div>
-              <p className="font-semibold text-gray-900">{admin.firstName} {admin.lastName}</p>
-              <div className="flex items-center text-xs text-gray-500">
+              <p className="font-semibold text-foreground">{admin.firstName} {admin.lastName}</p>
+              <div className="flex items-center text-xs text-muted-foreground">
                 <Mail className="h-3 w-3 mr-1" />
                 {admin.email}
               </div>
@@ -119,20 +120,25 @@ const Admins = () => {
       header: 'Type',
       accessorKey: 'type.name',
       cell: (info) => (
-        <div className="flex items-center text-gray-700">
+        <div className="flex items-center text-foreground">
           <Shield className="h-3.5 w-3.5 mr-1.5 text-primary" />
           <span className="font-medium">{info.getValue() || 'N/A'}</span>
         </div>
       ),
     },
     {
-      header: 'Status',
+      header: 'Active',
       accessorKey: 'isActive',
       enableSorting: false,
       cell: (info) => (
-        <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${info.getValue() ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-          {info.getValue() ? 'Active' : 'Inactive'}
-        </span>
+        <div className="flex items-center">
+          <Switch
+            checked={info.getValue()}
+            onCheckedChange={(checked) => {
+              updateMutation.mutate({ _id: info.row.original._id, isActive: checked });
+            }}
+          />
+        </div>
       ),
     },
     {
@@ -147,7 +153,7 @@ const Admins = () => {
                 setEditingAdmin(info.row.original);
                 setIsModalOpen(true);
               }}
-              className="p-1.5 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+              className="p-1.5 text-muted-foreground hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors cursor-pointer"
             >
               <Edit2 className="h-4 w-4" />
             </button>
@@ -190,8 +196,8 @@ const Admins = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Admin Management</h1>
-          <p className="text-sm text-gray-500">Control who has access to the CMS</p>
+          <h1 className="text-2xl font-bold text-foreground">Admin Management</h1>
+          <p className="text-sm text-muted-foreground">Control who has access to the CMS</p>
         </div>
         {hasPermission('admins', 'access_write') && (
           <button
@@ -199,7 +205,7 @@ const Admins = () => {
               setEditingAdmin(null);
               setIsModalOpen(true);
             }}
-            className="flex items-center cursor-pointer space-x-2 bg-primary text-white px-4 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+            className="flex items-center cursor-pointer space-x-2 bg-primary text-white px-4 py-2 rounded-lg  hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
           >
             <Plus className="h-5 w-5" />
             <span>Create Admin</span>

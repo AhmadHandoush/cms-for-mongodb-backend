@@ -18,7 +18,7 @@ import { cn } from '../../utils/utils';
  * Props: validate (function), fields, onSubmit, defaultValues, isLoading, showSubmit, children
  */
 
-const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading = false, showSubmit = true, imageBaseUrl = import.meta.env.VITE_API_IMAGE_URL, children }) => {
+const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading = false, showSubmit = true, imageBaseUrl = import.meta.env.VITE_API_IMAGE_URL, onCancel, children }) => {
     const formik = useFormik({
         initialValues: defaultValues,
         validate,
@@ -83,14 +83,14 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
     };
 
     return (
-        <form onSubmit={formik.handleSubmit} className="space-y-4">
+        <form onSubmit={formik.handleSubmit} className="space-y-4 ">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {fields.map((field) => {
                     const error = formik.touched[field.name] && formik.errors[field.name];
 
                     return (
                         <div key={field.name} className={cn("space-y-1.5", field.fullWidth && "md:col-span-2")}>
-                            <label className="text-sm font-medium text-gray-700">
+                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                 {field.label} {field.required && <span className="text-red-500">*</span>}
                             </label>
 
@@ -101,7 +101,9 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
                                     onChange={formik.handleChange}
                                     onBlur={formik.handleBlur}
                                     className={cn(
-                                        "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all",
+                                        "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none transition-all",
+                                        "focus:border-primary focus:ring-1 focus:ring-primary",
+                                        "dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100",
                                         error && "border-red-500"
                                     )}
                                 >
@@ -120,15 +122,16 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
                                         checked={!!formik.values[field.name]}
                                         onChange={(e) => formik.setFieldValue(field.name, e.target.checked)}
                                         onBlur={formik.handleBlur}
-                                        className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                                        className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700"
                                     />
-                                    <span className="text-sm text-gray-600">{field.placeholder}</span>
+                                    <span className="text-sm text-gray-600 dark:text-gray-400">{field.placeholder}</span>
                                 </div>
                             ) : field.type === 'image' || field.type === 'images' ? (
                                 <div className="space-y-2">
                                     <div
                                         className={cn(
                                             "relative border-2 border-dashed border-gray-300 rounded-lg p-4 transition-colors hover:border-primary/50",
+                                            "dark:border-gray-700 dark:hover:border-primary/50",
                                             error && "border-red-500"
                                         )}
                                     >
@@ -140,7 +143,7 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
                                             onChange={(e) => handleFileChange(e, field.name, field.type === 'images')}
                                             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                         />
-                                        <div className="flex flex-col items-center justify-center space-y-1 text-gray-500">
+                                        <div className="flex flex-col items-center justify-center space-y-1 text-gray-500 dark:text-gray-400">
                                             <Image className="h-8 w-8" />
                                             <span className="text-sm">Click or drag to upload {field.label}</span>
                                         </div>
@@ -150,7 +153,7 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
                                         <div className="flex flex-wrap gap-2">
                                             {field.type === 'images' ? (
                                                 previews[field.name].map((src, i) => (
-                                                    <div key={i} className="relative group h-20 w-20 rounded-md overflow-hidden border">
+                                                    <div key={i} className="relative group h-20 w-20 rounded-md overflow-hidden border dark:border-gray-700">
                                                         <img src={src} alt="Preview" className="h-full w-full object-cover" />
                                                         <button
                                                             type="button"
@@ -162,7 +165,7 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
                                                     </div>
                                                 ))
                                             ) : (
-                                                <div className="relative group h-32 w-full rounded-md overflow-hidden border">
+                                                <div className="relative group h-32 w-full rounded-md overflow-hidden border dark:border-gray-700">
                                                     <img src={previews[field.name]} alt="Preview" className="h-full w-full object-cover" />
                                                     <button
                                                         type="button"
@@ -185,7 +188,9 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
                                     onChange={formik.handleChange}
                                     onBlur={formik.handleBlur}
                                     className={cn(
-                                        "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all",
+                                        "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none transition-all",
+                                        "focus:border-primary focus:ring-1 focus:ring-primary",
+                                        "dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 dark:placeholder-gray-500",
                                         error && "border-red-500"
                                     )}
                                 />
@@ -200,7 +205,17 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
             {children}
 
             {showSubmit && (
-                <div className="flex justify-end pt-4 space-x-3">
+                <div className="sticky bottom-0 z-10 flex justify-end items-center gap-3 pt-4 mt-6 bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 pb-2">
+                    {onCancel && (
+                        <button
+                            type="button"
+                            onClick={onCancel}
+                            disabled={isLoading}
+                            className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors"
+                        >
+                            Cancel
+                        </button>
+                    )}
                     <button
                         type="submit"
                         disabled={isLoading}

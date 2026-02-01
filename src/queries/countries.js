@@ -4,10 +4,10 @@ export const getCountries = (params) => api.get('/countries', { params }).then(r
 
 export const createCountry = (formData) => api.post('/countries', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
-}).then(res => res.results);
+}).then(res => res);
 
 export const updateCountry = (formData) => api.put('/countries/update', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
-}).then(res => res.results);
+}).then(res => res);
 
-export const deleteCountry = (ids) => api.delete(`/countries/delete/${ids.join(',')}`).then(res => res.results);
+export const deleteCountry = (ids) => api.delete(`/countries/delete/${ids.join(',')}`).then(res => res);

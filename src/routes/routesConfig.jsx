@@ -20,6 +20,8 @@ const AdminTypes = lazy(() => import("../pages/AdminTypes"));
 const Countries = lazy(() => import("../pages/Countries"));
 const Logs = lazy(() => import("../pages/Logs"));
 const Users = lazy(() => import("../pages/Users"));
+const Rooms = lazy(() => import("../pages/rooms/Rooms"));
+const SingleRoom = lazy(() => import("../pages/rooms/SingleRoom"));
 
 // Helper function to check access
 const hasAccess = (privileges, id, accessType = 'access_read') => {
@@ -87,6 +89,16 @@ export function generateRoutes(privileges, userType) {
                 createProtectedRoute(canAccess("697dfafd4b22d03f09f6ff88"), {
                     path: "countries",
                     element: <Countries />,
+                }),
+
+                // Rooms route
+                createProtectedRoute(canAccess("697f79b9be141e51aa44a400"), {
+                    path: "rooms",
+                    element: <Rooms />,
+                }),
+                createProtectedRoute(canAccess("697f79b9be141e51aa44a400"), {
+                    path: "rooms/:id",
+                    element: <SingleRoom />,
                 }),
 
                 // Logs route

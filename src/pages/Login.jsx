@@ -44,7 +44,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="w-[90vw] sm:w-[30vw] w-full space-y-8 bg-white p-10 rounded-2xl shadow-xl border border-gray-100 animate-in fade-in zoom-in duration-500">
+      <div className="w-[90vw] sm:w-[50vw] lg:w-[30vw] space-y-8 bg-white p-10 rounded-2xl shadow-xl border border-gray-100 animate-in fade-in zoom-in duration-500">
         <div className="text-center">
           <div className="mx-auto h-16 w-16 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/30">
             <ShieldCheck className="h-10 w-10 text-white" />
