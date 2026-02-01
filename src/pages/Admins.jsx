@@ -66,7 +66,7 @@ const Admins = () => {
     { name: 'password', label: 'Password', type: 'password', required: !editingAdmin, placeholder: editingAdmin ? 'Leave blank to keep current' : '????????' },
     { name: 'type', label: 'Admin Role', type: 'select', required: true, options: typeOptions },
     { name: 'isActive', label: 'Active Status', type: 'switch', placeholder: 'Account is active' },
-    { name: 'image', label: 'Profile Picture', type: 'image', fullWidth: true },
+    // { name: 'image', label: 'Profile Picture', type: 'image', fullWidth: true },
   ];
 
   // Mutations
@@ -103,13 +103,7 @@ const Admins = () => {
         const admin = info.row.original;
         return (
           <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden border">
-              {admin.image ? (
-                <img src={`${import.meta.env.VITE_API_IMAGE_URL}/${admin.image}`} alt="" className="h-full w-full object-cover" />
-              ) : (
-                <User className="h-5 w-5 text-gray-400" />
-              )}
-            </div>
+
             <div>
               <p className="font-semibold text-gray-900">{admin.firstName} {admin.lastName}</p>
               <div className="flex items-center text-xs text-gray-500">
@@ -185,7 +179,7 @@ const Admins = () => {
     });
 
     if (editingAdmin) {
-      formData.append('_id', editingAdmin._id);
+      // formData.append('_id', editingAdmin._id);
       updateMutation.mutate(formData);
     } else {
       createMutation.mutate(formData);

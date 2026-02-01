@@ -6,7 +6,7 @@ export const createCountry = (formData) => api.post('/countries', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
 }).then(res => res.results);
 
-export const updateCountry = (formData) => api.patch('/countries/update', formData, {
+export const updateCountry = (formData) => api.put('/countries/update', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
 }).then(res => res.results);
 

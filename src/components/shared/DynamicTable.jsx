@@ -134,14 +134,6 @@ const DynamicTable = ({
         }
     }, [rowSelection, table, onSelectionChange]);
 
-    if (isLoading) {
-        return (
-            <div className="w-full h-64 flex items-center justify-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-            </div>
-        );
-    }
-
     const selectedRows = table.getSelectedRowModel().flatRows;
 
     return (
@@ -215,8 +207,17 @@ const DynamicTable = ({
                                 </tr>
                             ))}
                         </thead>
+
                         <tbody>
-                            {table.getRowModel().rows.length > 0 ? (
+                            {isLoading ? (
+                                <tr>
+                                    <td colSpan={tableColumns.length} className="h-64">
+                                        <div className="w-full h-full flex items-center justify-center">
+                                            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            ) : table.getRowModel().rows.length > 0 ? (
                                 table.getRowModel().rows.map(row => (
                                     <tr
                                         key={row.id}
@@ -240,11 +241,11 @@ const DynamicTable = ({
                                 </tr>
                             )}
                         </tbody>
-                    </table>
-                </div>
+                    </table >
+                </div >
 
                 {/* Pagination */}
-                <div className="bg-white px-6 py-4 flex items-center justify-between border-t border-gray-200">
+                < div className="bg-white px-6 py-4 flex items-center justify-between border-t border-gray-200" >
                     <div className="flex-1 flex justify-between sm:hidden">
                         <button
                             onClick={() => table.previousPage()}
@@ -319,9 +320,9 @@ const DynamicTable = ({
                             </button>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
+                </div >
+            </div >
+        </div >
     );
 };
 

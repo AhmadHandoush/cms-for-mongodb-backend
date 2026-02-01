@@ -167,9 +167,9 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
                                                     <button
                                                         type="button"
                                                         onClick={() => removePreview(field.name)}
-                                                        className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                                                        className="absolute cursor-pointer top-2 right-2 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
                                                     >
-                                                        <X className="h-4 w-4" />
+                                                        <X className="h-4 w-4 cursor-pointer" />
                                                     </button>
                                                 </div>
                                             )}
@@ -204,7 +204,7 @@ const DynamicForm = ({ validate, fields, onSubmit, defaultValues = {}, isLoading
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+                        className="bg-primary cursor-pointer text-white px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
                     >
                         {isLoading ? (
                             <>

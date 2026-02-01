@@ -8,7 +8,7 @@ export const getPrivileges = (adminTypeId) => api.get(`/privileges?adminType=${a
 
 export const createAdminType = (data) => api.post('/admin-type', data).then(res => res.results);
 
-export const updateAdminType = (data) => api.patch('/admin-type/update', data).then(res => res.results);
+export const updateAdminType = (data) => api.put('/admin-type/update', data).then(res => res.results);
 
 export const deleteAdminType = (ids) => api.delete(`/admin-type/delete/${ids.join(',')}`).then(res => res.results);
 
